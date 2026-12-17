@@ -1,382 +1,399 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+<html lang="en" data-colorway="wrth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nassir Pedraza Cespedes · Full Stack Engineer</title>
+  <meta name="description" content="Nassir Pedraza Cespedes, Lead Full Stack Engineer at WRTH. React, TypeScript, Node.js, Python, Go and more. Oregon State Computer Science.">
+  <meta name="author" content="Nassir Pedraza Cespedes">
+  <meta name="theme-color" content="#f5f0e6">
+  <meta property="og:title" content="Nassir Pedraza Cespedes · Full Stack Engineer">
+  <meta property="og:description" content="I build web apps, APIs and games end to end, front to back.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://naspc.github.io/naspcresume.github.io/img/profile.jpeg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-    <title>Nassir Pedraza Cespedes </title>
+  <!-- Apply the saved colorway before paint so there is no flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('np-colorway');
+        if (saved) document.documentElement.setAttribute('data-colorway', saved);
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
 
-    <!-- Bootstrap core CSS -->
-    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/nassir.jpg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
 
-    <!-- Custom fonts-->
-    <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:100,200,300,400,500,600,700,800,900" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i" rel="stylesheet">
-    <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet">
-    <link href="vendor/devicons/css/devicons.min.css" rel="stylesheet">
-    <link href="vendor/simple-line-icons/css/simple-line-icons.css" rel="stylesheet">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Custom styles for this template -->
-    <link href="css/resume.min.css" rel="stylesheet">
-    <link href="css/resume.css" rel="stylesheet">
-  </head>
+  <!-- Ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>★ Now playing: Lead Full Stack Engineer @ WRTH ★ Azer ★ CheapShark ★ Habit Tracker ★ WRTH Auction ★ Oregon State CS ★ Press start to say hi&nbsp;</span>
+      <span>★ Now playing: Lead Full Stack Engineer @ WRTH ★ Azer ★ CheapShark ★ Habit Tracker ★ WRTH Auction ★ Oregon State CS ★ Press start to say hi&nbsp;</span>
+    </div>
+  </div>
 
-  <body id="page-top">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
-      <a class="navbar-brand js-scroll-trigger" href="#page-top">
-        <span class="d-none d-lg-block">
-      </a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="btn-glitch-fill js-scroll-trigger nav-link" href="#about">
-              <span class="text">About</span>
-              <span class="text-decoration"> _</span>
-              <span class="decoration">⇒</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="btn-glitch-fill js-scroll-trigger nav-link" href="#experience">
-              <span class="text">Experience</span>
-              <span class="text-decoration"> _</span>
-              <span class="decoration">⇒</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="btn-glitch-fill js-scroll-trigger nav-link" href="#education">
-              <span class="text">Education</span>
-              <span class="text-decoration"> _</span>
-              <span class="decoration">⇒</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="btn-glitch-fill js-scroll-trigger nav-link" href="#skills">
-              <span class="text">Skills</span>
-              <span class="text-decoration"> _</span>
-              <span class="decoration">⇒</span>
-            </a>
-          </li>
-         <!--<li class="nav-item">
-            <a class="btn-glitch-fill js-scroll-trigger nav-link" href="#interests">
-              <span class="text">Interests</span>
-              <span class="text-decoration"> _</span>
-              <span class="decoration">⇒</span>
-            </a>
-          </li> -->
-          <li class="nav-item">
-            <a class="btn-glitch-fill js-scroll-trigger nav-link" href="#awards">
-              <span class="text">Projects</span>
-              <span class="text-decoration"> _</span>
-              <span class="decoration">⇒</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="btn-glitch-fill js-scroll-trigger nav-link" href="#resume">
-              <span class="text">Resume</span>
-              <span class="text-decoration"> _</span>
-              <span class="decoration">⇒</span>
-            </a>
-          </li>
+  <!-- Nav -->
+  <header class="nav" id="top">
+    <div class="nav__inner wrap">
+      <a class="logo" href="#top" aria-label="Back to top">NP</a>
+      <nav aria-label="Sections">
+        <ul class="nav__links">
+          <li><a class="pill" href="#work">Work</a></li>
+          <li><a class="pill" href="#experience">Experience</a></li>
+          <li><a class="pill" href="#skills">Skills</a></li>
+          <li><a class="pill" href="#contact">Contact</a></li>
         </ul>
+      </nav>
+      <div class="colorway" role="group" aria-label="Colorway">
+        <span class="colorway__label">Colorway</span>
+        <button class="swatch" data-set="wrth" aria-label="WRTH colorway" title="WRTH"></button>
+        <button class="swatch" data-set="arcade" aria-label="Arcade colorway" title="Arcade"></button>
+        <button class="swatch" data-set="classic" aria-label="Classic colorway" title="Classic"></button>
+        <button class="swatch" data-set="vault" aria-label="Vault dark colorway" title="Vault (dark)"></button>
       </div>
-    </nav>
-<!-- Dark Mode Toggle Switch -->
-<label class="switch" for="darkModeToggle" onclick="toggleDarkMode()">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="slider">
-    <path
-      d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V256c0 17.7 14.3 32 32 32s32-14.3 32-32V32zM143.5 120.6c13.6-11.3 15.4-31.5 4.1-45.1s-31.5-15.4-45.1-4.1C49.7 115.4 16 181.8 16 256c0 132.5 107.5 240 240 240s240-107.5 240-240c0-74.2-33.8-140.6-86.6-184.6c-13.6-11.3-33.8-9.4-45.1 4.1s-9.4 33.8 4.1 45.1c38.9 32.3 63.5 81 63.5 135.4c0 97.2-78.8 176-176 176s-176-78.8-176-176c0-54.4 24.7-103.1 63.5-135.4z"
-    ></path>
-  </svg>
-</label>    
-    <div class="container-fluid p-0">
+    </div>
+  </header>
 
- <section class="resume-section p-3 p-lg-5 d-flex d-column" id="about">
-  <div class="my-auto card about-card">
-    <!-- Animated border element -->
-    <div class="border"></div>
+  <main id="main">
 
-    <!-- Main content container -->
-    <div class="content">
-      <h1 class="mb-0">
-        <span class="text-primary">Nassir Pedraza Cespedes, </span><span class="automatic">Developer</span>
-      </h1>
-      <span class="cursor"></span>
-      <div class="subheading mb-5">Corvallis, OR 97330 · 971-269-5919 ·
-        <a href="mailto:name@email.com">nassirpc@gmail.com</a>
-      </div>
-      <p class="mb-5">My name is Nassir and I am a Graduate from Oregon state. I feel fortunate to have had exceptional coursework and hands-on internship experiences that have shaped me into the software engineer I am today. I am passionate about solving complex problems, leveraging technology, and embracing leadership opportunities. I am eager to continue growing while contributing to meaningful and positive change throughout my career.</p>
-      <ul class="list-inline list-social-icons mb-0">
-        <li class="list-inline-item">
-          <a href="https://www.facebook.com" target="_blank">
-            <span class="fa-stack fa-lg">
-              <i class="fa fa-circle fa-stack-2x"></i>
-              <i class="fa fa-facebook fa-stack-1x fa-inverse"></i>
-            </span>
+    <!-- Hero -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="tag tag--blue enter" style="--d:0">Player 1 · Full Stack</p>
+        <h1 class="hero__title enter" id="hero-title" style="--d:1">
+          <span class="js-letters">Nassir</span>
+          <span class="js-letters accent-red">Pedraza-</span>
+          <span class="js-letters">Cespedes</span>
+        </h1>
+        <p class="hero__pitch enter" style="--d:2">Lead Full Stack Engineer at WRTH. I build web apps, APIs and games end to end, front to back.</p>
+
+        <div class="hero__actions enter" style="--d:3">
+          <a class="btn btn--red" href="assets/Nassir_Pedraza_Cespedes_Resume.pdf" download>
+            <span class="btn__icon" aria-hidden="true">↓</span> Résumé
           </a>
-        </li>
-        <li class="list-inline-item">
-          <a href="https://x.com/home" target="_blank">
-            <span class="fa-stack fa-lg">
-              <i class="fa fa-circle fa-stack-2x"></i>
-              <i class="fa fa-twitter fa-stack-1x fa-inverse"></i>
-            </span>
+          <a class="btn btn--gold" href="assets/Nassir_Pedraza_Cespedes_Cover_Letter.pdf" download>
+            <span class="btn__icon" aria-hidden="true">↓</span> Cover letter
           </a>
-        </li>
-        <li class="list-inline-item">
-          <a href="https://www.linkedin.com/in/nassir-pedraza-cespedes-2a26841ab/" target="_blank">
-            <span class="fa-stack fa-lg">
-              <i class="fa fa-circle fa-stack-2x"></i>
-              <i class="fa fa-linkedin fa-stack-1x fa-inverse"></i>
-            </span>
-          </a>
-        </li>
-        <li class="list-inline-item">
-          <a href="https://github.com/naspc" target="_blank">
-            <span class="fa-stack fa-lg">
-              <i class="fa fa-circle fa-stack-2x"></i>
-              <i class="fa fa-github fa-stack-1x fa-inverse"></i>
-            </span>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-
-  </div>
-</section>
-
-   <!-- Updated Experience Section -->
-<section class="resume-section p-3 p-lg-5 d-flex flex-column" id="experience" style="background-color: #F2EFE7;">
-  <div class="my-auto">
-    <h2 class="mb-5">Experience</h2>
-
-    <!-- Transcribbit Intern -->
-    <div class="resume-item d-flex flex-column flex-md-row mb-5">
-      <div class="resume-content mr-auto">
-        <h3 class="mb-0"> Software Development Intern</h3>
-        <div class="subheading mb-3">Transcribbit · Corvallis, OR</div>
-        <p>
-          - Enhanced the mock OpenID provider with a key rotation endpoint and caching mechanisms, improving testing efficiency by 40% for Transcribbit's OAuth authentication workflows<br>
-          - Streamlined the provider by removing unnecessary CORS headers and safety checks, reducing integration friction and cutting API response times by approximately 30% during testing cycles<br>
-          - Contributed to machine learning initiatives through data collection and annotation work, supporting the development of AI-driven features<br>
-          - Represented Transcribbit at CEC 26' with the Sales Team, connecting with a Texas university researcher who launched a study utilizing the company's technology
-        </p>
+        </div>
+        <div class="hero__links enter" style="--d:4">
+          <a class="btn btn--ghost btn--sm" href="https://github.com/naspc" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/nassir-pedraza-cespedes-2a26841ab" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <div class="resume-date text-md-right">
-        <span>Sep 2024 - Oct 2025</span>
-      </div>
-    </div>
 
-  <!-- Team Leader -->
-  <div class="resume-item d-flex flex-column flex-md-row mb-5">
-    <div class="resume-content mr-auto">
-      <h3 class="mb-0">Software Team Leader</h3>
-      <div class="subheading mb-3">Oregon State University</div>
-      <p>
-        - Led a team of 7 developers to architect and deploy a full-stack web application using React, Python, and MongoDB that optimizes student class schedules and walking routes, managing the complete SDLC from conception to successful delivery<br>
-        - Engineered a robust CI/CD pipeline with GitHub Actions to automate testing and deployment, significantly improving development efficiency and reducing production errors<br>
-        - Currently leading a game development team building a title from the ground up using Unity, C#, and object-oriented programming principles while enforcing Git version control best practices<br>
-        - Recognized for leadership and communication skills, consistently delivering technical projects on time while fostering innovation and maintaining high quality standards across both web and game development initiatives
-      </p>
-    </div>
-    <div class="resume-date text-md-right">
-      <span>Apr 2024 - Feb 2026</span>
-    </div>
-  </div>
+      <figure class="polaroid enter tilt" style="--d:2">
+        <div class="polaroid__img">
+          <img src="img/nassir.jpg" alt="Nassir Pedraza Cespedes smiling, crouched on an outdoor court" width="200" height="200">
+        </div>
+        <figcaption class="polaroid__cap">
+          <span>No. 001</span><span>Portland, OR</span>
+        </figcaption>
+      </figure>
 
+      <aside class="letter enter" style="--d:5" aria-label="From my cover letter">
+        <h2 class="letter__hello">Dear<br>hiring<br>team,</h2>
+        <div class="letter__body">
+          <p>I'm a Lead Full Stack Engineer with a Computer Science degree from Oregon State and 3+ years across platform engineering, customer-facing startup work and full stack development.</p>
+          <p>My path ran from Panasonic through MECOP, to a startup in my college town, to leading builds at WRTH. I partner closely with customers, lead teammates in agile sprints and ship on time.</p>
+          <a class="letter__more" href="assets/Nassir_Pedraza_Cespedes_Cover_Letter.pdf" download>Read the full letter <span aria-hidden="true">↓</span></a>
+        </div>
+      </aside>
+    </section>
 
-    <!-- Panasonic Internship -->
-    <div class="resume-item d-flex flex-column flex-md-row mb-5">
-      <div class="resume-content mr-auto">
-        <h3 class="mb-0">Software Engineering Intern</h3>
-        <div class="subheading mb-3">Panasonic · Beaverton OR</div>
-        <p>
-          - Assisted in development of C/C++ applications for inflight entertainment systems used by millions of passengers<br>
-          - Gained hands-on Android development experience with Kotlin while contributing to production software through code reviews and agile practices<br>
-          - Collaborated using Git, CI/CD pipelines, and scaled agile methodologies to build reliable on-aircraft applications
-        </p>
-      </div>
-      <div class="resume-date text-md-right">
-        <span> June 2024 - September 2024</span>
-      </div>
-    </div>
-  </div>
-</section>
+    <!-- Projects -->
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <h2 class="section__title" id="work-title" data-reveal>Pick a <span class="accent-red">project</span></h2>
+      <p class="section__lede" data-reveal>Hover or tap a card to flip it and see what I built.</p>
 
-<!-- Education Section -->
-<section class="resume-section p-3 p-lg-5 d-flex flex-column" id="education" style="background-color: #9ACBD0;">
-  <div class="my-auto">
-    <h2 class="mb-5">Education</h2>
-    <!-- Oregon State University -->
-    <div class="resume-item d-flex flex-column flex-md-row mb-5">
-      <div class="resume-content mr-auto">
-        <h3 class="mb-0">Oregon State University</h3>
-        <div class="subheading mb-3">Bachelor of Science</div>
-        <div>Computer Science - Applied Software Engineering</div>
-        <p>GPA: 3.8</p>
-      </div>
-      <div class="resume-date text-md-right">
-        <span>June 2026</span>
-      </div>
-    </div>
-
-    <!-- David Douglas High School -->
-    <div class="resume-item d-flex flex-column flex-md-row">
-      <div class="resume-content mr-auto">
-        <h3 class="mb-0">David Douglas High School</h3>
-        <div class="subheading mb-3">Computer Science and Web Dev Program</div>
-        <p>GPA: 3.8</p>
-      </div>
-      <div class="resume-date text-md-right">
-        <span> June 2021</span>
-      </div>
-    </div>
-  </div>
-</section>
-      <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="skills">
-        <div class="my-auto">
-          <h2 class="mb-5">Skills</h2>
-
-          <div class="subheading mb-3">Programming Languages &amp; Tools</div>
-          <ul class="list-inline list-icons">
-            <li class="list-inline-item">
-              <i class="devicons devicons-html5"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-css3"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-javascript"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-swift"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-react"></i>
-            </li>
-           
-            <li class="list-inline-item">
-              <i class="devicons devicons-bootstrap"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-node"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-java"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-python"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-npm"></i>
-            </li>
-          </ul>
-
-          <div class="subheading mb-3">Workflow</div>
-          <ul class="fa-ul mb-0">
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              Mobile-First, Responsive Design</li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              Cross Browser Testing &amp; Debugging</li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              Drive teamwork to achieve collective project goals.</li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              Agile Development &amp; Collaboration </li>
-          </ul>
-        </div> 
-      </section>
-
-     <!-- <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="interests">
-        <div class="my-auto">
-            <h2 class="mb-5">Interests</h2>
-            <p>Apart from being a web developer, I love being outdoors and going for bike rides and hikes. I also love travelling and seeing the world!</p>
-            <p class="mb-0">When indoors, I spend most of my time on my Playstation and watching anime. I also like to spend a good amount of my free time exploring the latest technology advancements in the front-end web development world.</p>
-            <p> below youll find some of my favorite shows and activites. </p>
-             Automatic Slideshow Section 
-            <div class="w3-content w3-section" style="max-width:100%">
-                <img class="mySlides" src="img/bb.jpg" style="width:100%">
-                <img class="mySlides" src="img/game.jpg" style="width:100%">
-                <img class="mySlides" src="img/lebron.jpg" style="width:100%">
-                <img class="mySlides" src="img/travel.jpg" style="width:100%">
-                <img class="mySlides" src="img/tanjiro.jpg" style="width:100%">
-                <img class="mySlides" src="img/naruto.jpg" style="width:100%">
-                <img class="mySlides" src="img/sasuke.jpg" style="width:100%">
+      <div class="cards">
+        <!-- Azer -->
+        <article class="pcard tilt" data-reveal style="--i:0">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <div class="pcard__art pcard__art--ink">
+                <span class="pcard__no">No. 01 · Game</span>
+                <h3 class="pcard__name">Azer</h3>
+              </div>
+              <div class="pcard__body">
+                <p class="pcard__sub">The Path of Salvation</p>
+                <p class="pcard__line">Dark fantasy action RPG prototype built in Unity with a five-person team at Oregon State.</p>
+                <p class="pcard__stack">Unity · C#</p>
+              </div>
             </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__no">Stats</span>
+              <h3 class="pcard__backtitle">Azer</h3>
+              <dl class="stats">
+                <div><dt>Role</dt><dd>Game design, gameplay programming</dd></div>
+                <div><dt>Team</dt><dd>5 developers</dd></div>
+                <div><dt>Stack</dt><dd>Unity, C#, HLSL shaders</dd></div>
+              </dl>
+              <div class="pcard__links">
+                <a class="btn btn--sm btn--ink" href="https://github.com/OSU-Game-Dev-CS073/Azer" target="_blank" rel="noopener">View repo ↗</a>
+                <a class="btn btn--sm btn--ghost" href="https://media.oregonstate.edu/media/t/1_usa72p2d" target="_blank" rel="noopener">Watch preview ↗</a>
+              </div>
+            </div>
+          </div>
+          <button class="pcard__flip" type="button" aria-pressed="false" aria-label="Flip the Azer card">Flip ↻</button>
+        </article>
+
+        <!-- CheapShark -->
+        <article class="pcard tilt" data-reveal style="--i:1">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <div class="pcard__art pcard__art--blue">
+                <span class="pcard__no">No. 02 · App</span>
+                <h3 class="pcard__name">CheapShark</h3>
+              </div>
+              <div class="pcard__body">
+                <p class="pcard__sub">SteamSaver deals app</p>
+                <p class="pcard__line">Android app that finds Steam game deals with the CheapShark API and alerts you when a watched game drops in price.</p>
+                <p class="pcard__stack">Kotlin · CheapShark API</p>
+              </div>
+            </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__no">Stats</span>
+              <h3 class="pcard__backtitle">CheapShark</h3>
+              <dl class="stats">
+                <div><dt>My part</dt><dd>Deals feed and the CheapShark API layer</dd></div>
+                <div><dt>Team</dt><dd>4 developers, OSU CS 492</dd></div>
+                <div><dt>Stack</dt><dd>Kotlin, Android, WorkManager</dd></div>
+              </dl>
+              <div class="pcard__links">
+                <span class="private">Private repo · demo on request</span>
+              </div>
+            </div>
+          </div>
+          <button class="pcard__flip" type="button" aria-pressed="false" aria-label="Flip the CheapShark card">Flip ↻</button>
+        </article>
+
+        <!-- Habit Tracker -->
+        <article class="pcard tilt" data-reveal style="--i:2">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <div class="pcard__art pcard__art--red">
+                <span class="pcard__no">No. 03 · App</span>
+                <h3 class="pcard__name">Habits</h3>
+              </div>
+              <div class="pcard__body">
+                <p class="pcard__sub">Habit tracker</p>
+                <p class="pcard__line">Desktop app for tracking habits and goals with reminders, charts and secure logins, built by an 8-person team.</p>
+                <p class="pcard__stack">Python · CustomTkinter</p>
+              </div>
+            </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__no">Stats</span>
+              <h3 class="pcard__backtitle">Habits</h3>
+              <dl class="stats">
+                <div><dt>My part</dt><dd>Login lockout, OS reminders, goal tracking, UML</dd></div>
+                <div><dt>Team</dt><dd>8 developers, OSU CS 361</dd></div>
+                <div><dt>Stack</dt><dd>Python, CustomTkinter, Pandas, Seaborn</dd></div>
+              </dl>
+              <div class="pcard__links">
+                <span class="private">Private repo · demo on request</span>
+              </div>
+            </div>
+          </div>
+          <button class="pcard__flip" type="button" aria-pressed="false" aria-label="Flip the Habits card">Flip ↻</button>
+        </article>
+      </div>
+
+      <!-- Bonus round -->
+      <div class="bonus" data-reveal>
+        <div class="bonus__text">
+          <p class="bonus__kicker">Bonus round</p>
+          <h3 class="bonus__title">WRTH Auction</h3>
+          <p>Full stack work on WRTH's live auction and fundraising site, from realtime bidding to organizer and vendor flows. The project became part of the WRTH tech stack.</p>
         </div>
-    </section> -->
-      <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="awards">
-        <div class="my-auto">
-          <h2 class="mb-5">Projects</h2>
-          
-          <h3 class="mt-5"> What I've Been Up To</h3>
-          <ul class="fa-ul mb-0">
-            <li>
-              <i class="fa-li fa fa-check text-success"></i>
-           <a href="https://naspc.github.io/planetEarth/" target="_blank"><strong> 3D Planet Earth </strong></a> – A site using ThreeJS and API integration to show a model of earth with all the places I have been marked on the globe
-              (more markers to come in the future hopefully)
-            </li>
-            <li>
-              <i class="fa-li fa fa-check text-success"></i>
-             <a href="https://naspc.github.io/wpgallery.github.io/" target="_blank"><strong> Wallpaper App</strong></a> – A wallpaper app to help you style your phone
-             <ul class="fa-ul" style="margin-left: 1.5rem; margin-top: 0.25rem;">
-    <li><i class="fa-li fa fa-angle-right"></i>Implemented using smooothy library scrolling and cloudinary API for image storage.</li>
-    <li><i class="fa-li fa fa-angle-right"></i>Prompts the user for their email, sending image directly to device</li>
-                 </ul>
-            </li>
-            <li>
-              <i class="fa-li fa fa-check text-success"></i>
-             2D Game site– A 2D game with moving mechanics
-            </li>
-      <li>
-  <i class="fa-li fa fa-check text-success"></i>
-  <a href="https://github.com/CS361-2025-Winter-Term/Oceans-8" target="_blank"><strong>Habit Tracker</strong></a> — Desktop application built with Python and CustomTkinter as part of an 8-person team. 
-  <ul class="fa-ul" style="margin-left: 1.5rem; margin-top: 0.25rem;">
-    <li><i class="fa-li fa fa-angle-right"></i>Implemented account security (login attempt locking), persistent OS-level reminders, and habit/goal tracking</li>
-    <li><i class="fa-li fa fa-angle-right"></i>Contributed UML class diagrams and full-stack features using Python, CustomTkinter, and data visualization libraries</li>
-  </ul>
-</li>
+        <div class="bonus__side">
+          <p class="bonus__stack">React · TypeScript · Supabase · Postgres</p>
+          <a class="btn btn--sm btn--ink" href="https://auction.wrth.it" target="_blank" rel="noopener">Visit site ↗</a>
+        </div>
+      </div>
+
+      <div class="bonus bonus--alt" data-reveal>
+        <div class="bonus__text">
+          <p class="bonus__kicker">Side quest</p>
+          <h3 class="bonus__title">Thai Chili Restaurant</h3>
+          <p>Redesigned online ordering with a branded, responsive site kept in sync with the in-store POS. Online orders grew 25% in the first year.</p>
+        </div>
+        <div class="bonus__side">
+          <p class="bonus__stack">HTML · CSS · JavaScript</p>
+        </div>
+      </div>
+
+      <p class="archive" data-reveal>
+        More from the arcade:
+        <a href="https://naspc.github.io/planetEarth/" target="_blank" rel="noopener">3D Planet Earth ↗</a>
+        <a href="https://naspc.github.io/wpgallery.github.io/" target="_blank" rel="noopener">Wallpaper App ↗</a>
+        <a href="https://github.com/naspc" target="_blank" rel="noopener">All repos ↗</a>
+      </p>
+    </section>
+
+    <!-- Experience -->
+    <section class="section section--band" id="experience" aria-labelledby="xp-title">
+      <div class="wrap">
+        <h2 class="section__title" id="xp-title" data-reveal>Levels <span class="accent-red">cleared</span></h2>
+        <p class="section__lede" data-reveal>Each job is a level. The main quest is what I shipped, the loot is what I picked up.</p>
+
+        <ol class="quest">
+          <li class="level" data-reveal style="--i:0">
+            <span class="level__badge level__badge--ink">LVL<br>01</span>
+            <p class="level__date">2023 · Beaverton, OR</p>
+            <h3 class="level__role">Software Engineer I</h3>
+            <p class="level__co">@ Panasonic <span class="mini">MECOP</span></p>
+            <p class="level__label level__label--red">Main quest</p>
+            <p class="level__quest">Shipped in-flight entertainment features across web, Android and embedded systems.</p>
+            <details class="level__more">
+              <summary>Highlights</summary>
+              <ul>
+                <li>Angular and C#/.NET single page apps on GraphQL APIs</li>
+                <li>Android apps in Java and Kotlin, C/C++ on embedded Linux</li>
+                <li>Kubernetes and CI/CD to automate builds, tests and deploys</li>
+              </ul>
+            </details>
+            <p class="level__label level__label--blue">Loot</p>
+            <ul class="chips">
+              <li>Angular</li><li>C# / .NET</li><li>Kotlin</li><li>C/C++</li><li>GraphQL</li>
+            </ul>
+          </li>
+
+          <li class="level" data-reveal style="--i:1">
+            <span class="level__badge level__badge--blue">LVL<br>02</span>
+            <p class="level__date">2024 - 2025 · Corvallis, OR</p>
+            <h3 class="level__role">Full Stack &amp; QA Engineer</h3>
+            <p class="level__co">@ Transcribbit</p>
+            <p class="level__label level__label--red">Main quest</p>
+            <p class="level__quest">Hardened the OAuth 2.0 / OpenID Connect test setup of an AI transcription platform.</p>
+            <details class="level__more">
+              <summary>Highlights</summary>
+              <ul>
+                <li>Signing-key rotation and caching for faster auth testing</li>
+                <li>REST APIs plus automated API, integration and pipeline tests in Python and Go</li>
+                <li>Repped the company at CEC '26, sparking an AI accessibility study at a Texas university</li>
+              </ul>
+            </details>
+            <p class="level__label level__label--blue">Loot</p>
+            <ul class="chips">
+              <li>Rust</li><li>Python</li><li>Go</li><li>OAuth / OIDC</li><li>Kubernetes</li>
+            </ul>
+          </li>
+
+          <li class="level level--current" data-reveal style="--i:2">
+            <span class="level__badge level__badge--red">LVL<br>03</span>
+            <p class="level__date">2026 - Now · Remote</p>
+            <h3 class="level__role">Lead Full Stack Engineer</h3>
+            <p class="level__co">@ WRTH</p>
+            <p class="level__label level__label--red">Main quest</p>
+            <p class="level__quest">Leading full stack delivery across WRTH's commerce suite: merchant platform, auctions, NFC auth and AI apps.</p>
+            <details class="level__more">
+              <summary>Highlights</summary>
+              <ul>
+                <li>Node/Express and Netlify Functions (AWS Lambda) on Supabase/Postgres</li>
+                <li>Built the testing practice: access control, rate limiting, error handling</li>
+                <li>Run agile sprints, review PRs and merge across multiple codebases</li>
+              </ul>
+            </details>
+            <p class="level__label level__label--blue">Loot</p>
+            <ul class="chips">
+              <li>React</li><li>TypeScript</li><li>Node.js</li><li>Supabase</li><li>Tailwind</li>
+            </ul>
+          </li>
+
+          <li class="level level--next" data-reveal style="--i:3">
+            <p class="level__label">Next level</p>
+            <p class="level__next">Your team?</p>
+            <a class="btn btn--red btn--sm" href="#contact">Press start</a>
+          </li>
+        </ol>
+
+        <!-- Education -->
+        <div class="save" data-reveal>
+          <div class="save__head">
+            <p class="save__label">Save file</p>
+            <h3 class="save__school">Oregon State University</h3>
+            <p class="save__deg">B.S. Computer Science · June 2026</p>
+          </div>
+          <ul class="save__stats">
+            <li><strong>3.8</strong><span>GPA</span></li>
+            <li><strong>2×</strong><span>Dean's List, 2024 &amp; 2025</span></li>
+            <li><strong>Cpt.</strong><span>Intramural basketball</span></li>
+          </ul>
+          <p class="save__clubs">Web Development Club · Spanish Club · MECOP</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section wrap" id="skills" aria-labelledby="skills-title">
+      <h2 class="section__title" id="skills-title" data-reveal>Skill <span class="accent-blue">tree</span></h2>
+
+      <div class="tree">
+        <div class="branch" data-reveal style="--i:0">
+          <h3 class="branch__title"><span class="branch__dot branch__dot--red"></span>Languages</h3>
+          <ul class="chips chips--lg">
+            <li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Go</li><li>Rust</li><li>C#</li><li>Java</li><li>Kotlin</li><li>C / C++</li><li>SQL</li>
           </ul>
         </div>
-      </section>
-      
-     <!-- Updated Resume Section -->
-<section class="resume-section p-3 p-lg-5 d-flex flex-column" id="resume">
-  <div class="my-auto">
-    <h2 class="mb-5">Resume</h2>
-    <div class="d-flex justify-content-center">
-      <div class="pdf-container">
-        <iframe src="Nassir_Pedraza_Resume.pdf" style="width:100%; height:80vh;" frameborder="0"></iframe>
+        <div class="branch" data-reveal style="--i:1">
+          <h3 class="branch__title"><span class="branch__dot branch__dot--blue"></span>Frontend</h3>
+          <ul class="chips chips--lg">
+            <li>React</li><li>Angular</li><li>HTML / CSS</li><li>Tailwind CSS</li><li>Responsive UI</li><li>Single page apps</li><li>Android</li>
+          </ul>
+        </div>
+        <div class="branch" data-reveal style="--i:2">
+          <h3 class="branch__title"><span class="branch__dot branch__dot--gold"></span>Backend &amp; data</h3>
+          <ul class="chips chips--lg">
+            <li>Node.js</li><li>Express</li><li>REST APIs</li><li>GraphQL</li><li>.NET</li><li>PostgreSQL</li><li>Supabase</li><li>MongoDB</li><li>OAuth 2.0 / OIDC</li>
+          </ul>
+        </div>
+        <div class="branch" data-reveal style="--i:3">
+          <h3 class="branch__title"><span class="branch__dot branch__dot--ink"></span>Cloud &amp; tools</h3>
+          <ul class="chips chips--lg">
+            <li>Git</li><li>GitHub Actions</li><li>CI/CD</li><li>Kubernetes</li><li>AWS Lambda</li><li>Netlify</li><li>Gradle</li><li>Embedded Linux</li><li>Unity</li>
+          </ul>
+        </div>
+        <div class="branch branch--wide" data-reveal style="--i:4">
+          <h3 class="branch__title"><span class="branch__dot branch__dot--red"></span>How I work</h3>
+          <ul class="chips chips--lg">
+            <li>Unit &amp; integration testing</li><li>QA</li><li>Code review</li><li>Agile / Scrum</li><li>GitOps</li><li>Team leadership</li><li>Customer feedback loops</li><li>Claude Code</li><li>Gemini API</li><li>AI-assisted development</li>
+          </ul>
+        </div>
       </div>
-    </div>
-    <div class="text-center mt-4">
-      <a class="btn btn-primary" href="Nassir_Pedraza_Resume.pdf" download>
-        Download Full Resume (PDF)
-      </a>
-    </div>
-  </div>
-</section>
-    <!-- end of sections-->
-    </div>
+    </section>
 
-<!-- Bootstrap core JavaScript -->
-<script src="vendor/jquery/jquery.min.js" defer></script>
-<script src="vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+    <!-- Contact -->
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <h2 class="contact__title" id="contact-title" data-reveal>Let's level up <span class="accent-red">your team.</span></h2>
+      <div class="contact__actions" data-reveal>
+        <a class="btn btn--blue btn--lg" href="mailto:nassirpc@gmail.com">Press start · nassirpc@gmail.com</a>
+        <button class="btn btn--ghost btn--sm js-copy" type="button" data-copy="nassirpc@gmail.com">Copy email</button>
+      </div>
+      <p class="contact__links" data-reveal>
+        <a href="https://github.com/naspc" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/nassir-pedraza-cespedes-2a26841ab" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="assets/Nassir_Pedraza_Cespedes_Resume.pdf" download>Résumé</a>
+        <a href="assets/Nassir_Pedraza_Cespedes_Cover_Letter.pdf" download>Cover letter</a>
+      </p>
+    </section>
+  </main>
 
-<!-- Plugin JavaScript -->
-<script src="vendor/jquery-easing/jquery.easing.min.js" defer></script>
+  <footer class="footer">
+    <p>© <span class="js-year">2026</span> Nassir Pedraza Cespedes · Insert coin</p>
+  </footer>
 
-<!-- Custom scripts for this template -->
-<script src="js/resume.min.js" defer></script>
-<script src="js/contact.js" defer></script>
+  <div class="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/main.js" defer></script>
 </body>
 </html>
