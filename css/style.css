@@ -547,7 +547,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .quest {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.6rem;
   margin-top: 3.2rem;
 }
@@ -621,16 +621,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .level__more[open] ul { animation: drop 300ms var(--ease); }
 @keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
 
-.level--next {
-  align-items: flex-start; justify-content: center;
-  background: var(--gold);
-  color: var(--on-gold);
-  border-style: dashed;
-  padding: 1.6rem 1.3rem;
-}
-.level--next .level__label { margin-top: 0; }
-.level__next { margin: .3rem 0 1rem; font-family: var(--font-display); font-weight: 900; font-stretch: 112%; font-size: 1.6rem; text-transform: uppercase; line-height: 1; }
-
 /* chips */
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .45rem; }
 .chips li {
@@ -680,7 +670,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- Skills ---------- */
 .tree {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.3rem;
   margin-top: 2.4rem;
 }
@@ -784,7 +774,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
-  .quest { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.6rem; }
+  .quest { grid-template-columns: 1fr; row-gap: 2.6rem; }
   .quest::before { display: none; }
   .tree { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .colorway__label { display: none; }

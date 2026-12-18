@@ -8,7 +8,7 @@ Source of truth: `NassirPCresume.pdf`, `NassirPCCoverLetter.pdf`, `Portfolio Con
 - [x] GitHub (https://github.com/naspc) and LinkedIn links next to the download buttons
 - [x] Brief cover letter excerpts next to the buttons/photo ("Dear hiring team")
 - [x] Experience, cleaned up and less crowded, updated to resume:
-  - [x] WRTH, Lead Full Stack Engineer, 04/2026 - Present, Remote
+  - [x] WRTH, Full Stack Engineer, 04/2026 - Present, Remote
   - [x] Transcribbit, Full Stack & QA Engineer, 07/2024 - 11/2025, Corvallis
   - [x] Panasonic, Software Engineer I, 01/2023 - 12/2023, Beaverton (MECOP)
 - [x] Projects, each with a one-line description:
