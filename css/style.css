@@ -528,6 +528,72 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bonus__title { font-family: var(--font-display); font-weight: 900; font-stretch: 112%; font-size: 1.4rem; text-transform: uppercase; }
 .bonus__side { display: grid; justify-items: end; gap: .6rem; text-align: right; flex-shrink: 0; }
 
+/* Live apps */
+.apps { margin-top: 2.8rem; }
+.apps__head { font-family: var(--font-mono); font-size: .78rem; font-weight: 700; text-transform: uppercase; color: var(--red); }
+.apps__head span { color: var(--muted); }
+.apps__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; margin-top: .9rem; }
+.app {
+  display: grid; grid-template-rows: auto 1fr;
+  background: var(--card);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--shadow);
+  overflow: hidden;
+  transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+}
+.app:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--shadow); }
+.app__art { position: relative; height: 230px; overflow: hidden; border-bottom: var(--border); }
+.app__art--space {
+  --g: 172px;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 28% 72%, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 82% 18%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 68% 84%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 90% 58%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 8% 88%, #fff 60%, transparent),
+    radial-gradient(circle at 70% 30%, #1c2a4d, #070a14 70%);
+}
+.globe {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--g); height: var(--g);
+  margin: calc(var(--g) / -2) 0 0 calc(var(--g) / -2);
+  border-radius: 50%;
+  background: url("../img/earth-texture.jpg") 0 0 / calc(var(--g) * 2) var(--g) repeat-x;
+  box-shadow:
+    inset -30px -18px 44px rgba(0, 0, 0, .78),
+    inset 8px 6px 18px rgba(255, 255, 255, .18),
+    0 0 46px rgba(96, 156, 255, .38);
+  animation: globe-spin 36s linear infinite;
+  transition: transform 500ms var(--spring);
+}
+.app:hover .globe { transform: scale(1.06); }
+@keyframes globe-spin { to { background-position: calc(var(--g) * -2) 0; } }
+.app__art--walls {
+  display: flex; align-items: center; justify-content: center; gap: .7rem;
+  background: var(--chip);
+}
+.app__art--walls img {
+  width: 92px; height: 158px; object-fit: cover;
+  border: var(--border); border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--shadow);
+  background: var(--outline);
+  transition: transform 450ms var(--spring);
+}
+.app__art--walls img:nth-child(1) { transform: rotate(-8deg) translateY(10px); }
+.app__art--walls img:nth-child(2) { transform: rotate(-2deg) translateY(-4px); }
+.app__art--walls img:nth-child(3) { transform: rotate(4deg) translateY(-8px); }
+.app__art--walls img:nth-child(4) { transform: rotate(9deg) translateY(8px); }
+.app:hover .app__art--walls img:nth-child(1) { transform: rotate(-12deg) translate(-8px, 6px); }
+.app:hover .app__art--walls img:nth-child(2) { transform: rotate(-4deg) translateY(-12px); }
+.app:hover .app__art--walls img:nth-child(3) { transform: rotate(5deg) translateY(-14px); }
+.app:hover .app__art--walls img:nth-child(4) { transform: rotate(13deg) translate(8px, 4px); }
+.app__body { display: grid; align-content: start; gap: .45rem; padding: 1.3rem 1.4rem 1.4rem; }
+.app__title { font-family: var(--font-display); font-weight: 900; font-stretch: 112%; font-size: 1.4rem; text-transform: uppercase; line-height: 1.05; }
+.app__line { font-size: .95rem; color: var(--muted); }
+.app__links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
+
 .archive {
   margin-top: 2rem;
   display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem;
@@ -793,6 +859,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .save { grid-template-columns: 1fr; grid-template-areas: "head" "stats" "clubs"; }
   .bonus { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .bonus__side { justify-items: start; text-align: left; }
+  .apps__grid { grid-template-columns: 1fr; max-width: 560px; }
 }
 
 @media (max-width: 640px) {
@@ -810,4 +877,74 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero__actions .btn { flex: 1 1 auto; }
   .contact__actions .btn--lg { font-size: .82rem; padding: .95rem 1.2rem; white-space: normal; }
   .pcard { min-height: 420px; }
+
+  /* Mobile layout: more air, larger small print, timeline experience */
+  .wrap { width: min(1180px, 100% - 2.2rem); }
+  .section { padding-block: 3.6rem; }
+  .section__title { line-height: 1.02; }
+
+  .pill { font-size: .72rem; }
+  .pcard__no, .pcard__stack, .bonus__stack, .bonus__kicker, .level__date,
+  .save__label, .private, .apps__head { font-size: .76rem; }
+  .level__label { font-size: .74rem; }
+  .stats dt, .level__more summary { font-size: .74rem; }
+  .chips li { font-size: .76rem; }
+  .btn--sm { font-size: .8rem; }
+
+  /* Hero + letter */
+  .hero__pitch { font-size: 1.08rem; line-height: 1.55; }
+  .letter { padding: 1.4rem 1.3rem; gap: .9rem; }
+  .letter__hello { font-size: 1.45rem; line-height: 1.1; }
+  .letter__body { gap: 1rem; font-size: 1rem; line-height: 1.6; }
+
+  /* Project cards: shorter colour block, roomier copy */
+  .pcard { min-height: 380px; }
+  .pcard__art { min-height: 150px; }
+  .pcard__body { gap: .6rem; padding: 1.1rem 1.2rem 1.3rem; }
+  .pcard__line { font-size: .98rem; line-height: 1.55; }
+  .bonus { padding: 1.3rem; }
+  .bonus__text p:not(.bonus__kicker) { line-height: 1.55; }
+
+  /* Live apps */
+  .app__art { height: 190px; }
+  .app__art--space { --g: 148px; }
+  .app__art--walls { gap: .5rem; }
+  .app__art--walls img { width: 70px; height: 122px; }
+  .app__line { font-size: .98rem; line-height: 1.55; }
+  .app__links .btn { flex: 1 1 auto; justify-content: center; }
+
+  /* Experience becomes a vertical timeline */
+  .quest { position: relative; padding-left: 1.9rem; row-gap: 1.6rem; margin-top: 2.2rem; }
+  .quest::before {
+    display: block;
+    left: .7rem; right: auto; top: .5rem; bottom: .5rem;
+    border-top: 0; border-left: 3px dashed var(--outline);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .quest::before { transform-origin: top; scale: 1 0; }
+    .quest.is-in::before { scale: 1 1; }
+  }
+  .level { padding: 1.2rem 1.2rem 1.3rem; }
+  .level__badge {
+    top: 1rem; left: calc(-1.9rem - 2px);
+    width: 34px; height: 34px;
+    font-size: .7rem;
+  }
+  .level__role { font-size: 1.05rem; }
+  .level__co { flex-wrap: wrap; }
+  .level__quest { font-size: .98rem; line-height: 1.55; }
+
+  /* Education + skills */
+  .save__deg { line-height: 1.5; }
+  .branch { padding: 1.2rem; }
+  .chips { gap: .5rem; }
+
+  /* Contact: email gets its own line */
+  .contact__actions { flex-direction: column; align-items: stretch; }
+  .contact__actions .btn--lg { flex-direction: column; gap: .2rem; padding: 1rem 1.2rem; font-size: .95rem; }
+  .contact__actions .btn--lg::after { display: none; }
+  .contact__sep { display: none; }
+  .contact__email { font-family: var(--font-mono); font-size: .8rem; text-transform: none; letter-spacing: 0; }
+  .contact__actions .btn--sm { align-self: center; }
+  .contact__links { gap: 1rem 1.4rem; }
 }

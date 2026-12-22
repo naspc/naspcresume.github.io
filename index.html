@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/nassir.jpg">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 
 <body>
@@ -37,8 +37,8 @@
   <!-- Ticker -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker__track">
-      <span>★ Now playing: Full Stack Engineer @ WRTH ★ Azer ★ SteamSaver ★ Habit Tracker ★ WRTH Auction ★ Oregon State CS ★ Press start to say hi&nbsp;</span>
-      <span>★ Now playing: Full Stack Engineer @ WRTH ★ Azer ★ SteamSaver ★ Habit Tracker ★ WRTH Auction ★ Oregon State CS ★ Press start to say hi&nbsp;</span>
+      <span>★ Now playing: Full Stack Engineer ★ Azer ★ SteamSaver ★ Habit Tracker ★ WRTH Auction ★ 3D Planet Earth ★ Wallpaper Gallery ★ Oregon State CS ★ Press start to say hi&nbsp;</span>
+      <span>★ Now playing: Full Stack Engineer ★ Azer ★ SteamSaver ★ Habit Tracker ★ WRTH Auction ★ 3D Planet Earth ★ Wallpaper Gallery ★ Oregon State CS ★ Press start to say hi&nbsp;</span>
     </div>
   </div>
 
@@ -101,7 +101,7 @@
       </figure>
 
       <aside class="letter enter" style="--d:5" aria-label="From my cover letter">
-        <h2 class="letter__hello">Dear<br>hiring<br>team,</h2>
+        <h2 class="letter__hello">Dear<br> hiring<br> team,</h2>
         <div class="letter__body">
           <p>I'm a Full Stack Engineer with a Computer Science degree from Oregon State and 4+ years across platform engineering, customer-facing startup work and full stack development.</p>
           <p>My path ran from Panasonic through MECOP, to a startup in my college town, to building &amp; leading full stack at WRTH. I work closely with customers, lead teammates in agile sprints and ship on time.</p>
@@ -228,10 +228,49 @@
         </div>
       </div>
 
+      <!-- Live apps -->
+      <div class="apps">
+        <p class="apps__head" data-reveal>Live apps <span>· try them in your browser</span></p>
+        <div class="apps__grid">
+          <article class="app" data-reveal style="--i:0">
+            <div class="app__art app__art--space" aria-hidden="true">
+              <div class="globe"></div>
+            </div>
+            <div class="app__body">
+              <p class="bonus__kicker">Interactive 3D</p>
+              <h3 class="app__title">3D Planet Earth</h3>
+              <p class="app__line">A Three.js globe you can spin and zoom, with clickable markers that show each country's population.</p>
+              <p class="pcard__stack">Three.js · JavaScript · WebGL</p>
+              <div class="app__links">
+                <a class="btn btn--sm btn--ink" href="https://naspc.github.io/planetEarth/" target="_blank" rel="noopener">Launch app ↗</a>
+                <a class="btn btn--sm btn--ghost" href="https://github.com/naspc/planetEarth" target="_blank" rel="noopener">View repo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="app" data-reveal style="--i:1">
+            <div class="app__art app__art--walls" aria-hidden="true">
+              <img src="https://res.cloudinary.com/dn6g0fx3h/image/upload/c_fill,w_260,h_440,q_auto,f_auto/v1738258076/Wallpaper/swfzmc4kdwt4n6qojnlh.jpg" alt="" width="130" height="220" loading="lazy" decoding="async">
+              <img src="https://res.cloudinary.com/dn6g0fx3h/image/upload/c_fill,w_260,h_440,q_auto,f_auto/v1738257922/WP47_lxgq05.jpg" alt="" width="130" height="220" loading="lazy" decoding="async">
+              <img src="https://res.cloudinary.com/dn6g0fx3h/image/upload/c_fill,w_260,h_440,q_auto,f_auto/v1738257922/WP50_b1zubl.jpg" alt="" width="130" height="220" loading="lazy" decoding="async">
+              <img src="https://res.cloudinary.com/dn6g0fx3h/image/upload/c_fill,w_260,h_440,q_auto,f_auto/v1738257922/WP44_vx1yig.jpg" alt="" width="130" height="220" loading="lazy" decoding="async">
+            </div>
+            <div class="app__body">
+              <p class="bonus__kicker">Gallery</p>
+              <h3 class="app__title">Wallpaper Gallery</h3>
+              <p class="app__line">86 hand-picked phone and desktop wallpapers with category filters and one-tap downloads.</p>
+              <p class="pcard__stack">HTML · CSS · JavaScript · Cloudinary</p>
+              <div class="app__links">
+                <a class="btn btn--sm btn--ink" href="https://naspc.github.io/wpgallery.github.io/" target="_blank" rel="noopener">Launch app ↗</a>
+                <a class="btn btn--sm btn--ghost" href="https://github.com/naspc/wpgallery.github.io" target="_blank" rel="noopener">View repo ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
       <p class="archive" data-reveal>
-        More from the arcade:
-        <a href="https://naspc.github.io/planetEarth/" target="_blank" rel="noopener">3D Planet Earth ↗</a>
-        <a href="https://naspc.github.io/wpgallery.github.io/" target="_blank" rel="noopener">Wallpaper App ↗</a>
+        More on GitHub:
         <a href="https://github.com/naspc" target="_blank" rel="noopener">All repos ↗</a>
       </p>
     </section>
@@ -370,7 +409,7 @@
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
       <h2 class="contact__title" id="contact-title" data-reveal>Let's level up <span class="accent-red">your team.</span></h2>
       <div class="contact__actions" data-reveal>
-        <a class="btn btn--blue btn--lg" href="mailto:nassirpc@gmail.com">Press start · nassirpc@gmail.com</a>
+        <a class="btn btn--blue btn--lg" href="mailto:nassirpc@gmail.com"><span class="contact__cta">Press start</span><span class="contact__sep" aria-hidden="true"> · </span><span class="contact__email">nassirpc@gmail.com</span></a>
         <button class="btn btn--ghost btn--sm js-copy" type="button" data-copy="nassirpc@gmail.com">Copy email</button>
       </div>
       <p class="contact__links" data-reveal>
@@ -388,6 +427,6 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </body>
 </html>
