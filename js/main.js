@@ -18,7 +18,10 @@
     swatches.forEach(function (s) {
       s.setAttribute('aria-pressed', String(s.dataset.set === name));
     });
-    if (metaTheme && themeColors[name]) metaTheme.setAttribute('content', themeColors[name]);
+    if (metaTheme && themeColors[name]) {
+      var retroOn = root.getAttribute('data-style') === 'retro';
+      metaTheme.setAttribute('content', retroOn ? ({ wrth: '#110c04', arcade: '#06100a', classic: '#1222a8', vault: '#c9c3b0' })[name] : themeColors[name]);
+    }
     if (save) {
       try { localStorage.setItem('np-colorway', name); } catch (e) {}
     }
@@ -27,6 +30,109 @@
   swatches.forEach(function (s) {
     s.addEventListener('click', function () { setColorway(s.dataset.set, true); });
   });
+
+  /* ---------- Retro / modern style toggle ---------- */
+  var FONT_URL = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap';
+  var retroThemeColors = { wrth: '#110c04', arcade: '#06100a', classic: '#1222a8', vault: '#c9c3b0' };
+  var modeBtn = document.querySelector('.mode-toggle');
+  var modeLabel = modeBtn && modeBtn.querySelector('.mode-toggle__label');
+  var boot = document.querySelector('.boot');
+  var bootText = boot && boot.querySelector('.boot__text');
+  var bootTimers = [];
+
+  function isRetro() { return root.getAttribute('data-style') === 'retro'; }
+
+  function loadRetroFonts() {
+    if (document.getElementById('retro-fonts')) return;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.id = 'retro-fonts';
+    link.href = FONT_URL;
+    document.head.appendChild(link);
+  }
+
+  function syncThemeColor() {
+    if (!metaTheme) return;
+    var c = root.getAttribute('data-colorway') || 'wrth';
+    metaTheme.setAttribute('content', (isRetro() ? retroThemeColors : themeColors)[c] || '#f5f0e6');
+  }
+
+  function applyStyle(retro, save) {
+    if (retro) { loadRetroFonts(); root.setAttribute('data-style', 'retro'); }
+    else root.removeAttribute('data-style');
+    if (modeBtn) {
+      modeBtn.setAttribute('aria-pressed', String(retro));
+      modeBtn.setAttribute('aria-label', retro ? 'Switch to modern look' : 'Switch to retro computer look');
+    }
+    if (modeLabel) modeLabel.textContent = retro ? 'Modern' : 'Retro';
+    syncThemeColor();
+    if (save) { try { localStorage.setItem('np-style', retro ? 'retro' : 'modern'); } catch (e) {} }
+  }
+
+  function clearBoot() {
+    bootTimers.forEach(clearTimeout);
+    bootTimers = [];
+    if (!boot) return;
+    boot.className = 'boot';
+    if (bootText) bootText.textContent = '';
+  }
+  function later(fn, ms) { bootTimers.push(setTimeout(fn, ms)); }
+  function finishBoot() {
+    if (!boot || !boot.classList.contains('is-on')) return;
+    bootTimers.forEach(clearTimeout);
+    bootTimers = [];
+    boot.classList.remove('is-booting', 'is-off');
+    boot.classList.add('is-leaving');
+    later(clearBoot, 280);
+  }
+
+  var bootLines = [
+    'NP-BIOS v4.0  (C) PEDRAZA SYSTEMS',
+    '',
+    'CPU   : FULL STACK ENGINEER ........ OK',
+    'RAM   : 4+ YEARS EXPERIENCE ........ OK',
+    'DRIVES: REACT  TS  NODE  PY  GO .... OK',
+    '',
+    'C:\\> RUN PORTFOLIO.EXE',
+    '[##########] 100%'
+  ];
+
+  function bootUp() {
+    applyStyle(true, true);
+    if (reduceMotion || !boot) return;
+    clearBoot();
+    boot.classList.add('is-on', 'is-booting');
+    var step = 95;
+    bootLines.forEach(function (line, i) {
+      later(function () { bootText.textContent += line + '\n'; }, 380 + i * step);
+    });
+    later(finishBoot, 380 + bootLines.length * step + 320);
+  }
+
+  function shutDown() {
+    if (reduceMotion || !boot) { applyStyle(false, true); return; }
+    clearBoot();
+    boot.classList.add('is-on', 'is-off');
+    later(function () {
+      applyStyle(false, true);
+      boot.classList.remove('is-off');
+      boot.classList.add('is-leaving');
+      later(clearBoot, 280);
+    }, 600);
+  }
+
+  applyStyle(isRetro(), false);
+  if (modeBtn) {
+    modeBtn.addEventListener('click', function () {
+      if (isRetro()) shutDown(); else bootUp();
+    });
+  }
+  if (boot) {
+    boot.addEventListener('click', finishBoot);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && boot.classList.contains('is-booting')) finishBoot();
+    });
+  }
 
   /* ---------- Split hero name into letters for hover bounce ---------- */
   document.querySelectorAll('.js-letters').forEach(function (el) {
@@ -153,6 +259,71 @@
       }
     });
   });
+
+  /* ---------- Footer minigame: the button that runs away ---------- */
+  var dodgeBtn = document.querySelector('.dodge');
+  var dodgeCount = document.querySelector('.dodge__count');
+  var footerEl = dodgeBtn && dodgeBtn.closest('.footer');
+  if (dodgeBtn && footerEl && finePointer) {
+    var misses = 0;
+    var tired = false;
+    var pos = { x: 0, y: 0 };
+    var pending = null;
+    var lastMove = 0;
+    var taunts = ['Nope', 'Too slow', 'Missed', 'Almost', 'Try again', 'Whoosh'];
+
+    function placeHome() {
+      var fw = footerEl.clientWidth, fh = footerEl.clientHeight;
+      pos.x = Math.max(8, fw - dodgeBtn.offsetWidth - 32);
+      pos.y = Math.max(8, (fh - dodgeBtn.offsetHeight) / 2);
+      dodgeBtn.style.setProperty('--dx', pos.x + 'px'); dodgeBtn.style.setProperty('--dy', pos.y + 'px');
+    }
+
+    function jump(px, py) {
+      var fw = footerEl.clientWidth, fh = footerEl.clientHeight;
+      var bw = dodgeBtn.offsetWidth, bh = dodgeBtn.offsetHeight;
+      var nx, ny, tries = 0;
+      do {
+        nx = 8 + Math.random() * Math.max(1, fw - bw - 16);
+        ny = 8 + Math.random() * Math.max(1, fh - bh - 16);
+        tries++;
+      } while (tries < 12 && Math.hypot(nx + bw / 2 - px, ny + bh / 2 - py) < 180);
+      pos.x = nx; pos.y = ny;
+      dodgeBtn.style.setProperty('--dx', nx + 'px'); dodgeBtn.style.setProperty('--dy', ny + 'px');
+      misses++;
+      dodgeBtn.textContent = taunts[misses % taunts.length];
+      if (dodgeCount) dodgeCount.textContent = 'Misses: ' + misses;
+      if (misses >= 15) {
+        tired = true;
+        dodgeBtn.textContent = 'OK fine…';
+        if (dodgeCount) dodgeCount.textContent = 'Misses: ' + misses + ' · it gave up';
+      }
+    }
+
+    footerEl.addEventListener('pointermove', function (e) {
+      if (tired || pending) return;
+      pending = requestAnimationFrame(function () {
+        pending = null;
+        var r = footerEl.getBoundingClientRect();
+        var px = e.clientX - r.left, py = e.clientY - r.top;
+        var cx = pos.x + dodgeBtn.offsetWidth / 2, cy = pos.y + dodgeBtn.offsetHeight / 2;
+        var near = Math.abs(px - cx) < dodgeBtn.offsetWidth / 2 + 34 && Math.abs(py - cy) < dodgeBtn.offsetHeight / 2 + 26;
+        var now = performance.now();
+        if (near && now - lastMove > 90) { lastMove = now; jump(px, py); }
+      });
+    });
+
+    dodgeBtn.addEventListener('click', function () {
+      showToast(tired ? 'You win · +1UP' : 'Whoa, you actually got it · +1UP');
+      misses = 0; tired = false;
+      dodgeBtn.textContent = 'Click me';
+      if (dodgeCount) dodgeCount.textContent = '';
+      placeHome();
+    });
+
+    placeHome();
+    window.addEventListener('resize', function () { if (!tired) placeHome(); });
+  }
 
   /* ---------- Footer year ---------- */
   var year = document.querySelector('.js-year');

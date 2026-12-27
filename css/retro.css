@@ -1,0 +1,345 @@
+/* ==========================================================================
+   Retro computer mode
+   Turned on with [data-style="retro"] on <html> (toggle in the nav).
+   Pixel-cut borders follow the RetroUI technique (an 8x8 SVG used as a
+   border-image). Every colorway gets its own CRT phosphor palette.
+   Performance: overlays are fixed, static gradients; the only looping
+   animation is a transform on one element (desktop only).
+   ========================================================================== */
+
+/* Hidden unless retro mode is on */
+.crt, .boot { display: none; }
+
+/* ---------- Palettes (one per colorway) ---------- */
+[data-style="retro"],
+[data-style="retro"][data-colorway="wrth"] {
+  /* Amber monochrome monitor */
+  --bg: #110c04;
+  --card: #1a1208;
+  --band: #150f06;
+  --ink: #ffc56b;
+  --muted: #d9a352;
+  --outline: #ffb238;
+  --shadow: #5c3d0c;
+  --red: #ff6a3d;
+  --blue: #f7e08a;
+  --gold: #ffb238;
+  --gold-ink: #ffe2a6;
+  --front-ink: #ffb238;
+  --on-color: #110c04;
+  --on-gold: #110c04;
+  --chip: #21170a;
+  --crt-glow: rgba(255, 178, 56, .38);
+  --crt-tint: #ffb238;
+  --scan: rgba(0, 0, 0, .3);
+  --pix: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M3 1h2v1H3zM2 2h1v1H2zM5 2h1v1H5zM1 3h1v2H1zM6 3h1v2H6zM2 5h1v1H2zM5 5h1v1H5zM3 6h2v1H3z' fill='%23ffb238'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+[data-style="retro"][data-colorway="arcade"] {
+  /* Green phosphor terminal */
+  --bg: #06100a;
+  --card: #0b1a10;
+  --band: #08140c;
+  --ink: #a8ffbf;
+  --muted: #62d184;
+  --outline: #39ff7a;
+  --shadow: #0e4d22;
+  --red: #ff5f56;
+  --blue: #5fe1ff;
+  --gold: #39ff7a;
+  --gold-ink: #c6ff7a;
+  --front-ink: #39ff7a;
+  --on-color: #06100a;
+  --on-gold: #06100a;
+  --chip: #0f2216;
+  --crt-glow: rgba(57, 255, 122, .35);
+  --crt-tint: #39ff7a;
+  --scan: rgba(0, 0, 0, .32);
+  --pix: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M3 1h2v1H3zM2 2h1v1H2zM5 2h1v1H5zM1 3h1v2H1zM6 3h1v2H6zM2 5h1v1H2zM5 5h1v1H5zM3 6h2v1H3z' fill='%2339ff7a'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+[data-style="retro"][data-colorway="classic"] {
+  /* DOS blue screen */
+  --bg: #1222a8;
+  --card: #1e32c0;
+  --band: #1627b0;
+  --ink: #f2f4ff;
+  --muted: #b4bfff;
+  --outline: #55ffff;
+  --shadow: #00004a;
+  --red: #ff6b6b;
+  --blue: #55ffff;
+  --gold: #ffff55;
+  --gold-ink: #ffff55;
+  --front-ink: #55ffff;
+  --on-color: #0a1680;
+  --on-gold: #0a1680;
+  --chip: #1627b0;
+  --crt-glow: rgba(85, 255, 255, .3);
+  --crt-tint: #6fe8ff;
+  --scan: rgba(0, 0, 40, .2);
+  --pix: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M3 1h2v1H3zM2 2h1v1H2zM5 2h1v1H5zM1 3h1v2H1zM6 3h1v2H6zM2 5h1v1H2zM5 5h1v1H5zM3 6h2v1H3z' fill='%2355ffff'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+[data-style="retro"][data-colorway="vault"] {
+  /* Beige desktop PC */
+  --bg: #c9c3b0;
+  --card: #ebe5d2;
+  --band: #bdb6a1;
+  --ink: #1d1b16;
+  --muted: #4a463b;
+  --outline: #1d1b16;
+  --shadow: #6e6754;
+  --red: #a8322a;
+  --blue: #23439a;
+  --gold: #d9a93d;
+  --gold-ink: #7a5a12;
+  --front-ink: #1d1b16;
+  --on-color: #ebe5d2;
+  --on-gold: #1d1b16;
+  --chip: #dcd5c0;
+  --crt-glow: transparent;
+  --crt-tint: #b9b09a;
+  --scan: rgba(0, 0, 0, .07);
+  --pix: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M3 1h2v1H3zM2 2h1v1H2zM5 2h1v1H5zM1 3h1v2H1zM6 3h1v2H6zM2 5h1v1H2zM5 5h1v1H5zM3 6h2v1H3z' fill='%231d1b16'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+/* ---------- Type ---------- */
+[data-style="retro"] {
+  --font-display: "Press Start 2P", ui-monospace, monospace;
+  --font-body: "VT323", ui-monospace, Menlo, monospace;
+  --font-mono: "VT323", ui-monospace, Menlo, monospace;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --border: 3px solid var(--outline);
+  --ease: steps(4, end);
+  --t: 160ms;
+}
+[data-style="retro"] body {
+  /* Matches x-heights so the pixel fonts read at the sizes the layout expects */
+  font-size-adjust: .6;
+  font-synthesis: none;
+  letter-spacing: .01em;
+  line-height: 1.4;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' shape-rendering='crispEdges'%3E%3Cpath d='M1 1h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H9v1h1v1h1v2H9v-1H8v-1H7v1H6v1H5v1H3v-1H2V1z' fill='%23111'/%3E%3Cpath d='M2 3h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H8v1h1v2H8v-1H7v-1H6v1H5v1H3V3z' fill='%23fff'/%3E%3C/svg%3E") 1 1, auto;
+}
+/* Pixel display face keeps a smaller adjust so headings stay in proportion */
+[data-style="retro"] :is(
+  .hero__title, .section__title, .contact__title, .pcard__name, .pcard__backtitle,
+  .app__title, .bonus__title, .level__role, .save__school, .branch__title,
+  .letter__hello, .save__stats strong, .level__badge, .logo, .btn
+) { font-size-adjust: .5; }
+
+[data-style="retro"] a,
+[data-style="retro"] button,
+[data-style="retro"] summary { cursor: pointer; }
+
+[data-style="retro"] * { border-radius: 0 !important; }
+[data-style="retro"] .globe { border-radius: 50% !important; }
+[data-style="retro"] ::selection { background: var(--ink); color: var(--bg); }
+
+/* Phosphor glow on big type only (keeps paint cheap) */
+[data-style="retro"] .hero__title,
+[data-style="retro"] .section__title,
+[data-style="retro"] .contact__title,
+[data-style="retro"] .pcard__name,
+[data-style="retro"] .app__title,
+[data-style="retro"] .bonus__title {
+  text-shadow: 0 0 10px var(--crt-glow);
+}
+[data-style="retro"] .hero__title { letter-spacing: 0; line-height: 1.12; }
+[data-style="retro"] .section__title,
+[data-style="retro"] .contact__title { line-height: 1.2; letter-spacing: 0; }
+
+/* Blinking block cursor after section titles */
+[data-style="retro"] .section__title::after,
+[data-style="retro"] .contact__title::after {
+  content: "";
+  display: inline-block;
+  width: .55em; height: .8em;
+  margin-left: .25em;
+  vertical-align: baseline;
+  background: currentColor;
+  animation: retro-blink 1.05s steps(1) infinite;
+}
+@keyframes retro-blink { 50% { opacity: 0; } }
+
+/* ---------- Pixel-cut borders (RetroUI style) ---------- */
+[data-style="retro"] :is(
+  .btn, .pill, .mode-toggle, .logo, .tag, .swatch,
+  .letter, .polaroid, .pcard__face, .pcard__flip, .bonus, .app,
+  .level, .level__more summary, .save, .save__stats li, .branch,
+  .chips li, .toast
+) {
+  border-style: solid;
+  border-width: 3px;
+  border-image: var(--pix) 3 / 9px / 3px stretch;
+  background-clip: padding-box;
+}
+[data-style="retro"] .polaroid__img,
+[data-style="retro"] .app__art--walls img { border-width: 3px; }
+
+/* Hard, stepped shadows and steppy motion */
+[data-style="retro"] :is(.btn, .pill, .mode-toggle, .logo, .swatch) { box-shadow: 3px 3px 0 var(--shadow); }
+[data-style="retro"] :is(.btn, .pill, .mode-toggle):active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--shadow); }
+[data-style="retro"] .logo:hover { transform: translate(-2px, -2px); }
+[data-style="retro"] .polaroid { rotate: 0deg; }
+[data-style="retro"] .tag { transform: none; }
+
+/* Nav reads like a menu bar */
+[data-style="retro"] .nav { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 3px solid var(--outline); }
+[data-style="retro"] .ticker { background: var(--outline); color: var(--bg); font-size: .9rem; }
+[data-style="retro"] .pill.is-active { background: var(--outline); color: var(--bg); }
+[data-style="retro"] .mode-toggle { background: var(--outline); color: var(--bg); }
+
+/* Swatches preview the retro palettes */
+[data-style="retro"] .swatch[data-set="wrth"]    { background: linear-gradient(135deg, #ffb238 50%, #110c04 50%); }
+[data-style="retro"] .swatch[data-set="arcade"]  { background: linear-gradient(135deg, #39ff7a 50%, #06100a 50%); }
+[data-style="retro"] .swatch[data-set="classic"] { background: linear-gradient(135deg, #55ffff 50%, #1222a8 50%); }
+[data-style="retro"] .swatch[data-set="vault"]   { background: linear-gradient(135deg, #ebe5d2 50%, #6e6754 50%); }
+
+/* Photo turns into a tinted monochrome CRT image */
+[data-style="retro"] .polaroid__img { position: relative; }
+[data-style="retro"] .polaroid__img img { filter: grayscale(1) contrast(1.2) brightness(1.05); }
+[data-style="retro"] .polaroid__img::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--crt-tint);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Small readability tweaks for the pixel display face */
+[data-style="retro"] .pcard__name { font-size: clamp(.95rem, 1.4vw, 1.15rem); line-height: 1.35; }
+[data-style="retro"] .pcard__backtitle,
+[data-style="retro"] .app__title,
+[data-style="retro"] .bonus__title { font-size: 1.05rem; line-height: 1.4; }
+[data-style="retro"] .level__role { font-size: .9rem; line-height: 1.45; }
+[data-style="retro"] .save__school { font-size: 1.1rem; line-height: 1.35; }
+[data-style="retro"] .branch__title { font-size: .85rem; }
+[data-style="retro"] .letter__hello { line-height: 1.3; }
+[data-style="retro"] .save__stats strong { font-size: 1.2rem; }
+[data-style="retro"] .level__badge { font-family: var(--font-display); font-size: .55rem; }
+[data-style="retro"] .logo { font-size: .7rem; }
+[data-style="retro"] .btn { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0; line-height: 1.5; }
+[data-style="retro"] .btn--sm { font-size: .9rem; }
+[data-style="retro"] .btn--lg { font-size: 1.1rem; }
+[data-style="retro"] .tag { font-size: 1.05rem; }
+
+/* ---------- CRT overlay: scanlines + vignette ---------- */
+[data-style="retro"] body::before {
+  opacity: 1;
+  background: repeating-linear-gradient(to bottom, var(--scan) 0 1px, transparent 1px 3px);
+  background-size: auto;
+  z-index: 100;
+}
+[data-style="retro"] .crt {
+  display: block;
+  position: fixed; inset: 0;
+  z-index: 101;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, .42) 100%);
+  transform: translateZ(0);
+  overflow: hidden;
+}
+[data-style="retro"][data-colorway="vault"] .crt { background: radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, .18) 100%); }
+
+/* Slow rolling refresh bar: one composited transform, desktop only */
+@media (hover: hover) and (pointer: fine) and (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  [data-style="retro"] .crt::after {
+    content: "";
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 22vh;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, .045) 50%, transparent);
+    transform: translateY(-25vh);
+    animation: crt-roll 9s linear infinite;
+    will-change: transform;
+  }
+}
+@keyframes crt-roll { to { transform: translateY(125vh); } }
+
+/* ---------- Boot / shutdown screen ---------- */
+.boot {
+  position: fixed; inset: 0;
+  z-index: 200;
+  background: #050505;
+  color: #ffb238;
+  pointer-events: none;
+}
+.boot.is-on { display: block; pointer-events: auto; }
+.boot::before {
+  /* the CRT beam: a bright line that opens into the screen */
+  content: "";
+  position: absolute; left: 0; right: 0; top: 50%;
+  height: 2px; margin-top: -1px;
+  background: #fff;
+  box-shadow: 0 0 24px 6px rgba(255, 255, 255, .5);
+  transform: scaleX(0);
+  opacity: 0;
+}
+.boot__text {
+  margin: 0;
+  padding: clamp(1.2rem, 5vw, 3rem);
+  font-family: "VT323", ui-monospace, Menlo, monospace;
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  line-height: 1.35;
+  white-space: pre-wrap;
+  text-shadow: 0 0 8px rgba(255, 178, 56, .5);
+  opacity: 0;
+}
+.boot.is-booting::before { animation: beam-on 420ms ease-out forwards; }
+.boot.is-booting .boot__text { animation: text-on 1ms linear 380ms forwards; }
+.boot.is-leaving { animation: boot-out 260ms steps(4, end) forwards; }
+.boot.is-off { background: transparent; }
+.boot.is-off::before { animation: beam-off 560ms ease-in forwards; }
+.boot__shade { position: absolute; inset: 0; display: none; }
+.boot.is-off .boot__shade { display: block; }
+.boot__shade::before,
+.boot__shade::after {
+  content: "";
+  position: absolute; left: 0; right: 0; height: 50%;
+  background: #050505;
+  transform: scaleY(0);
+}
+.boot__shade::before { top: 0; transform-origin: top; }
+.boot__shade::after { bottom: 0; transform-origin: bottom; }
+.boot.is-off .boot__shade::before,
+.boot.is-off .boot__shade::after { animation: shade-close 360ms ease-in forwards; }
+
+@keyframes beam-on {
+  0%   { transform: scaleX(0); opacity: 1; }
+  45%  { transform: scaleX(1) scaleY(1); opacity: 1; }
+  100% { transform: scaleX(1) scaleY(260); opacity: 0; }
+}
+@keyframes text-on { to { opacity: 1; } }
+@keyframes boot-out { to { opacity: 0; } }
+@keyframes shade-close { to { transform: scaleY(1); } }
+@keyframes beam-off {
+  0%   { transform: scaleX(1); opacity: 0; }
+  55%  { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(0); opacity: 1; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  [data-style="retro"] .hero__title { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  [data-style="retro"] .section__title,
+  [data-style="retro"] .contact__title { font-size: clamp(1.4rem, 7vw, 2rem); }
+  [data-style="retro"] .btn { font-size: .95rem; }
+  [data-style="retro"] .btn--sm { font-size: .85rem; }
+  [data-style="retro"] .btn--lg { font-size: 1rem; }
+  [data-style="retro"] .ticker { font-size: .85rem; }
+  [data-style="retro"] .mode-toggle__label { font-size: .85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-style="retro"] .section__title::after,
+  [data-style="retro"] .contact__title::after { animation: none; }
+}
+
+/* The pixel face has no capital É, so keep this label in its normal case */
+[data-style="retro"] a.btn[href$="Resume.pdf"] { text-transform: none; }

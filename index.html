@@ -19,6 +19,14 @@
       try {
         var saved = localStorage.getItem('np-colorway');
         if (saved) document.documentElement.setAttribute('data-colorway', saved);
+        if (localStorage.getItem('np-style') === 'retro') {
+          document.documentElement.setAttribute('data-style', 'retro');
+          var f = document.createElement('link');
+          f.rel = 'stylesheet';
+          f.id = 'retro-fonts';
+          f.href = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap';
+          document.head.appendChild(f);
+        }
       } catch (e) {}
       document.documentElement.classList.add('js');
     })();
@@ -28,7 +36,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/nassir.jpg">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/retro.css?v=6">
 </head>
 
 <body>
@@ -54,12 +63,18 @@
           <li><a class="pill" href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <div class="nav__tools">
+      <button class="mode-toggle" type="button" aria-pressed="false" aria-label="Retro computer mode" title="Switch between retro and modern look">
+        <svg class="mode-toggle__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M1 2h14v1H1zM1 3h1v8H1zM14 3h1v8h-1zM1 11h14v1H1zM3 4h10v6H3zM6 12h4v1H6zM4 13h8v1H4z"/></svg>
+        <span class="mode-toggle__label">Retro</span>
+      </button>
       <div class="colorway" role="group" aria-label="Colorway">
         <span class="colorway__label">Colorway</span>
         <button class="swatch" data-set="wrth" aria-label="WRTH colorway" title="WRTH"></button>
         <button class="swatch" data-set="arcade" aria-label="Arcade colorway" title="Arcade"></button>
         <button class="swatch" data-set="classic" aria-label="Classic colorway" title="Classic"></button>
         <button class="swatch" data-set="vault" aria-label="Vault dark colorway" title="Vault (dark)"></button>
+      </div>
       </div>
     </div>
   </header>
@@ -423,10 +438,16 @@
 
   <footer class="footer">
     <p>© <span class="js-year">2026</span> Nassir Pedraza Cespedes</p>
+    <button class="dodge btn btn--sm btn--red" type="button">Click me</button>
+    <p class="dodge__count" aria-live="polite"></p>
   </footer>
+
+  <!-- Retro mode: CRT overlay + boot screen (hidden in modern mode) -->
+  <div class="crt" aria-hidden="true"></div>
+  <div class="boot" aria-hidden="true"><div class="boot__shade"></div><pre class="boot__text"></pre></div>
 
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=5" defer></script>
+  <script src="js/main.js?v=6" defer></script>
 </body>
 </html>

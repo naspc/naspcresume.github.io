@@ -220,6 +220,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pill:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--shadow); }
 .pill.is-active { background: var(--ink); color: var(--bg); }
 
+.nav__tools { display: flex; align-items: center; gap: .9rem; }
+.mode-toggle {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .35rem .65rem;
+  border: var(--border); border-radius: 8px;
+  background: var(--card); color: var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow);
+  font-family: var(--font-mono); font-size: .68rem; font-weight: 700; text-transform: uppercase;
+  transition: transform var(--t) var(--spring), box-shadow var(--t) var(--ease), background-color var(--t) var(--ease);
+}
+.mode-toggle:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--shadow); }
+.mode-toggle:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--shadow); }
+.mode-toggle__icon { flex: none; }
 .colorway { display: flex; align-items: center; gap: .4rem; }
 .colorway__label {
   font-family: var(--font-mono); font-size: .64rem; font-weight: 700;
@@ -788,6 +801,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; color: var(--muted);
 }
 
+/* Footer minigame: desktop with a mouse only */
+.dodge, .dodge__count { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 861px) {
+  .footer { position: relative; min-height: 150px; display: grid; place-items: center; }
+  .dodge {
+    display: inline-flex;
+    position: absolute; left: 0; top: 0;
+    white-space: nowrap;
+    transition: transform 130ms cubic-bezier(.2, .9, .3, 1.25);
+    will-change: transform;
+  }
+  .dodge, .dodge:hover, .dodge:active,
+  html[data-style="retro"] .dodge:active { transform: translate(var(--dx, 0px), var(--dy, 0px)); }
+  .dodge__count { display: block; position: absolute; left: 1.2rem; bottom: .8rem; margin: 0; font-size: .7rem; }
+}
+
 /* Toast */
 .toast {
   position: fixed; left: 50%; bottom: 1.5rem; z-index: 120;
@@ -867,7 +896,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .nav nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; overflow-x: auto; scrollbar-width: none; }
   .nav nav::-webkit-scrollbar { display: none; }
   .nav__links { justify-content: space-between; padding: 2px 4px 6px 2px; }
-  .colorway { justify-self: end; }
+  .nav__tools { justify-self: end; gap: .5rem; }
   .pill { padding: .4rem .75rem; font-size: .68rem; }
   html { scroll-padding-top: 130px; }
   .quest, .tree { grid-template-columns: 1fr; }
